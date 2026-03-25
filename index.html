@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil - Yashira Rojas</title>
+  <style>
+    :root{
+      --bg:#03050b;
+      --bg2:#0a1020;
+      --text:#f5f7ff;
+      --muted:#b9c2d9;
+      --line:rgba(255,255,255,.12);
+      --glass:rgba(255,255,255,.06);
+      --cyan:#7dd3fc;
+      --violet:#8b5cf6;
+      --blue:#60a5fa;
+      --gold:#fbbf24;
+      --shadow:0 20px 50px rgba(0,0,0,.45);
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(circle at 20% 20%, rgba(96,165,250,.08), transparent 18%),
+        radial-gradient(circle at 80% 30%, rgba(139,92,246,.08), transparent 18%),
+        radial-gradient(circle at 50% 90%, rgba(125,211,252,.06), transparent 20%),
+        linear-gradient(180deg, #02040a 0%, #060b15 45%, #0b1120 100%);
+      overflow-x:hidden;
+    }
+
+    /* FONDO */
+    .space{
+      position:fixed;
+      inset:0;
+      z-index:-6;
+      overflow:hidden;
+    }
+
+    .stars,
+    .stars2,
+    .nebula{
+      position:absolute;
+      inset:0;
+    }
+
+    .stars{
+      background:
+        radial-gradient(2px 2px at 8% 18%, rgba(255,255,255,.95), transparent 60%),
+        radial-gradient(2px 2px at 18% 72%, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(1.5px 1.5px at 28% 34%, rgba(255,255,255,.9), transparent 60%),
+        radial-gradient(2px 2px at 38% 82%, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(2px 2px at 48% 16%, rgba(255,255,255,.95), transparent 60%),
+        radial-gradient(1.5px 1.5px at 58% 60%, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(2px 2px at 68% 24%, rgba(255,255,255,.95), transparent 60%),
+        radial-gradient(2px 2px at 78% 78%, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(1.5px 1.5px at 88% 38%, rgba(255,255,255,.9), transparent 60%);
+      animation: driftA 20s linear infinite;
+      opacity:.9;
+    }
+
+    .stars2{
+      background:
+        radial-gradient(1px 1px at 10% 46%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1px 1px at 24% 22%, rgba(255,255,255,.6), transparent 60%),
+        radial-gradient(1px 1px at 37% 58%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1px 1px at 50% 75%, rgba(255,255,255,.65), transparent 60%),
+        radial-gradient(1px 1px at 63% 14%, rgba(255,255,255,.7), transparent 60%),
+        radial-gradient(1px 1px at 76% 50%, rgba(255,255,255,.65), transparent 60%),
+        radial-gradient(1px 1px at 92% 70%, rgba(255,255,255,.7), transparent 60%);
+      animation: driftB 30s linear infinite reverse;
+      opacity:.7;
+    }
+
+    .nebula{
+      background:
+        radial-gradient(circle at 18% 30%, rgba(96,165,250,.10), transparent 22%),
+        radial-gradient(circle at 72% 68%, rgba(139,92,246,.12), transparent 20%),
+        radial-gradient(circle at 52% 40%, rgba(125,211,252,.06), transparent 18%);
+      filter: blur(20px);
+      animation: pulseNebula 8s ease-in-out infinite;
+    }
+
+    @keyframes driftA{
+      from{transform:translateY(0);}
+      to{transform:translateY(-60px);}
+    }
+
+    @keyframes driftB{
+      from{transform:translateY(0);}
+      to{transform:translateY(50px);}
+    }
+
+    @keyframes pulseNebula{
+      0%,100%{opacity:.9;}
+      50%{opacity:.55;}
+    }
+
+    /* AGUJERO NEGRO */
+    .black-hole-wrap{
+      position:fixed;
+      right:3%;
+      top:90px;
+      width:430px;
+      height:430px;
+      z-index:-3;
+      pointer-events:none;
+    }
+
+    .black-hole{
+      position:absolute;
+      inset:0;
+      border-radius:50%;
+      background:
+        radial-gradient(circle at center,
+          #000 0 19%,
+          #040406 19% 26%,
+          rgba(72,61,139,.95) 28%,
+          rgba(99,102,241,.95) 35%,
+          rgba(125,211,252,.9) 42%,
+          rgba(245,158,11,.85) 48%,
+          rgba(255,255,255,.08) 56%,
+          transparent 66%);
+      filter: blur(0.2px);
+      animation: rotateHole 14s linear infinite;
+      box-shadow:
+        0 0 100px rgba(99,102,241,.14),
+        0 0 140px rgba(245,158,11,.08);
+    }
+
+    .black-hole::before{
+      content:"";
+      position:absolute;
+      inset:14%;
+      border-radius:50%;
+      background:radial-gradient(circle, #000 0 54%, rgba(0,0,0,.2) 62%, transparent 72%);
+      box-shadow: inset 0 0 40px rgba(0,0,0,.9);
+    }
+
+    .black-hole::after{
+      content:"";
+      position:absolute;
+      left:-8%;
+      right:-8%;
+      top:36%;
+      bottom:36%;
+      border-radius:50%;
+      border-top: 24px solid rgba(255,255,255,.16);
+      border-bottom: 24px solid rgba(255,166,0,.12);
+      transform:rotate(-18deg);
+      filter: blur(6px);
+    }
+
+    @keyframes rotateHole{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
+    }
+
+    /* NAVE */
+    .ship{
+      position:fixed;
+      left:7%;
+      top:120px;
+      width:220px;
+      height:110px;
+      z-index:-2;
+      animation: shipFloat 5s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    .ship-body{
+      position:absolute;
+      width:170px;
+      height:42px;
+      left:26px;
+      top:34px;
+      border-radius:40px 18px 18px 40px;
+      background:linear-gradient(90deg, #dbe3f3, #7c8aa7);
+      box-shadow: inset 0 -8px 16px rgba(0,0,0,.28);
+    }
+
+    .ship-nose{
+      position:absolute;
+      right:0;
+      top:38px;
+      width:0;
+      height:0;
+      border-left:42px solid #94a3b8;
+      border-top:16px solid transparent;
+      border-bottom:16px solid transparent;
+    }
+
+    .ship-wing-top,
+    .ship-wing-bottom{
+      position:absolute;
+      left:78px;
+      width:82px;
+      height:18px;
+      background:linear-gradient(90deg, #64748b, #cbd5e1);
+    }
+
+    .ship-wing-top{
+      top:18px;
+      clip-path:polygon(0 100%, 100% 0, 86% 100%);
+    }
+
+    .ship-wing-bottom{
+      top:72px;
+      clip-path:polygon(0 0, 86% 0, 100% 100%);
+    }
+
+    .ship-engine{
+      position:absolute;
+      left:0;
+      top:42px;
+      width:34px;
+      height:28px;
+      border-radius:14px;
+      background:#475569;
+    }
+
+    .ship-fire{
+      position:absolute;
+      left:-28px;
+      top:46px;
+      width:32px;
+      height:18px;
+      background:linear-gradient(90deg, #f59e0b, #fb7185, transparent);
+      border-radius:50% 0 0 50%;
+      filter: blur(2px);
+      animation: thruster .25s infinite alternate;
+    }
+
+    @keyframes shipFloat{
+      0%,100%{transform:translateY(0) rotate(-2deg);}
+      50%{transform:translateY(-14px) rotate(1deg);}
+    }
+
+    @keyframes thruster{
+      from{transform:scaleX(1);}
+      to{transform:scaleX(1.35);}
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:70px 8% 30px;
+      position:relative;
+    }
+
+    .hero-inner{
+      max-width:760px;
+      position:relative;
+      z-index:2;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid var(--line);
+      color:#dbeafe;
+      margin-bottom:20px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero h1{
+      font-size:clamp(3rem, 7vw, 6.2rem);
+      line-height:.93;
+      letter-spacing:-.05em;
+      margin-bottom:20px;
+      max-width:700px;
+    }
+
+    .hero h1 span{
+      background:linear-gradient(135deg, #f8fbff, #8bd7ff 42%, #a78bfa 85%);
+      background-clip:text;
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .hero p{
+      color:var(--muted);
+      font-size:1.08rem;
+      line-height:1.9;
+      max-width:640px;
+      margin-bottom:28px;
+    }
+
+    .actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      text-decoration:none;
+      padding:14px 22px;
+      border-radius:16px;
+      font-weight:700;
+      transition:.28s ease;
+      display:inline-block;
+    }
+
+    .btn-primary{
+      color:white;
+      background:linear-gradient(135deg, var(--blue), var(--violet));
+      box-shadow:0 14px 30px rgba(96,165,250,.25);
+    }
+
+    .btn-secondary{
+      color:white;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn:hover{
+      transform:translateY(-3px);
+    }
+
+    /* ROBOT */
+    .robot-panel{
+      position:absolute;
+      right:8%;
+      bottom:70px;
+      width:220px;
+      height:320px;
+      z-index:1;
+      pointer-events:none;
+    }
+
+    .robot{
+      position:relative;
+      width:100%;
+      height:100%;
+      animation: robotHover 4s ease-in-out infinite;
+    }
+
+    .robot-core{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:46px;
+      width:82px;
+      height:210px;
+      background:linear-gradient(180deg, #d1d5db, #6b7280);
+      border-radius:14px;
+      box-shadow: inset 0 0 16px rgba(0,0,0,.25), 0 20px 30px rgba(0,0,0,.2);
+    }
+
+    .robot-head{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      top:0;
+      width:92px;
+      height:56px;
+      border-radius:12px;
+      background:linear-gradient(180deg, #e5e7eb, #94a3b8);
+      box-shadow: inset 0 0 10px rgba(0,0,0,.18);
+    }
+
+    .robot-eye{
+      position:absolute;
+      top:18px;
+      left:50%;
+      transform:translateX(-50%);
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:#7dd3fc;
+      box-shadow:0 0 18px rgba(125,211,252,.9);
+      animation: eyePulse 2.2s infinite;
+    }
+
+    .robot-arm-left,
+    .robot-arm-right{
+      position:absolute;
+      top:92px;
+      width:18px;
+      height:120px;
+      background:linear-gradient(180deg, #cbd5e1, #64748b);
+      border-radius:10px;
+    }
+
+    .robot-arm-left{
+      left:44px;
+      transform:rotate(10deg);
+    }
+
+    .robot-arm-right{
+      right:44px;
+      transform:rotate(-10deg);
+    }
+
+    .robot-leg-left,
+    .robot-leg-right{
+      position:absolute;
+      bottom:0;
+      width:22px;
+      height:90px;
+      background:linear-gradient(180deg, #d1d5db, #6b7280);
+      border-radius:10px;
+    }
+
+    .robot-leg-left{ left:84px; }
+    .robot-leg-right{ right:84px; }
+
+    .robot-shadow{
+      position:absolute;
+      bottom:-10px;
+      left:50%;
+      transform:translateX(-50%);
+      width:120px;
+      height:18px;
+      border-radius:50%;
+      background:rgba(0,0,0,.35);
+      filter: blur(8px);
+    }
+
+    @keyframes robotHover{
+      0%,100%{transform:translateY(0);}
+      50%{transform:translateY(-12px);}
+    }
+
+    @keyframes eyePulse{
+      0%,100%{transform:translateX(-50%) scale(1);}
+      50%{transform:translateX(-50%) scale(1.25);}
+    }
+
+    /* SECCIONES */
+    .section{
+      width:min(1100px, calc(100% - 40px));
+      margin:0 auto;
+      padding:60px 0;
+      position:relative;
+      z-index:2;
+    }
+
+    .section-title{
+      font-size:2.1rem;
+      margin-bottom:14px;
+    }
+
+    .section-text{
+      color:var(--muted);
+      line-height:1.8;
+      max-width:780px;
+      margin-bottom:28px;
+    }
+
+    .grid{
+      display:grid;
+      gap:22px;
+    }
+
+    .card{
+      background:var(--glass);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:26px;
+      backdrop-filter: blur(14px);
+      box-shadow:var(--shadow);
+      opacity:0;
+      transform:translateY(36px);
+      transition:.8s ease;
+    }
+
+    .card.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    .card h3{
+      font-size:1.4rem;
+      margin-bottom:10px;
+      color:#e8f2ff;
+    }
+
+    .card p, .card li{
+      color:var(--muted);
+      line-height:1.85;
+    }
+
+    .card ul{
+      padding-left:18px;
+      margin-top:10px;
+    }
+
+    .skills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      color:#dbeafe;
+    }
+
+    .orbit-zone{
+      min-height:360px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+    }
+
+    .core{
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      background:radial-gradient(circle, #e0f2fe 0%, #7dd3fc 38%, #2563eb 100%);
+      box-shadow:0 0 42px rgba(125,211,252,.5);
+      position:relative;
+      z-index:2;
+    }
+
+    .ring,
+    .ring2{
+      position:absolute;
+      border:1px solid rgba(255,255,255,.14);
+      border-radius:50%;
+    }
+
+    .ring{
+      width:240px;
+      height:240px;
+      animation: orbit 10s linear infinite;
+    }
+
+    .ring2{
+      width:340px;
+      height:340px;
+      animation: orbit 15s linear infinite reverse;
+    }
+
+    .sat,
+    .sat2{
+      position:absolute;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      box-shadow:0 0 18px rgba(255,255,255,.4);
+    }
+
+    .sat{
+      top:-10px;
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--violet);
+    }
+
+    .sat2{
+      bottom:-10px;
+      left:50%;
+      transform:translateX(-50%);
+      background:var(--gold);
+    }
+
+    @keyframes orbit{
+      from{transform:rotate(0deg);}
+      to{transform:rotate(360deg);}
+    }
+
+    .contact{
+      background:var(--glass);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:26px;
+      box-shadow:var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+      padding:14px 0;
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+
+    .row:last-child{
+      border-bottom:none;
+    }
+
+    .row span{
+      color:var(--muted);
+    }
+
+    footer{
+      text-align:center;
+      padding:44px 20px 70px;
+      color:#91a0bb;
+    }
+
+    @media (max-width: 1100px){
+      .robot-panel{
+        right:4%;
+        width:180px;
+        height:270px;
+      }
+
+      .black-hole-wrap{
+        width:320px;
+        height:320px;
+        right:-30px;
+      }
+    }
+
+    @media (max-width: 900px){
+      .ship{
+        width:160px;
+        height:90px;
+        top:90px;
+      }
+
+      .black-hole-wrap{
+        width:250px;
+        height:250px;
+        top:110px;
+      }
+
+      .robot-panel{
+        display:none;
+      }
+
+      .hero{
+        padding-top:120px;
+      }
+    }
+
+    @media (max-width: 680px){
+      .black-hole-wrap{
+        width:180px;
+        height:180px;
+        right:-20px;
+        top:80px;
+        opacity:.9;
+      }
+
+      .ship{
+        left:4%;
+        top:70px;
+        transform:scale(.75);
+      }
+
+      .hero h1{
+        font-size:3rem;
+      }
+
+      .section-title{
+        font-size:1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="space">
+    <div class="stars"></div>
+    <div class="stars2"></div>
+    <div class="nebula"></div>
+  </div>
+
+  <div class="black-hole-wrap">
+    <div class="black-hole"></div>
+  </div>
+
+  <div class="ship">
+    <div class="ship-fire"></div>
+    <div class="ship-engine"></div>
+    <div class="ship-body"></div>
+    <div class="ship-wing-top"></div>
+    <div class="ship-wing-bottom"></div>
+    <div class="ship-nose"></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">● Perfil interactivo</div>
+      <h1>Explorando mi <span>universo profesional</span></h1>
+      
+      <div class="actions">
+        <a href="#mision" class="btn btn-primary">Iniciar misión</a>
+        <a href="#contacto" class="btn btn-secondary">Ver contacto</a>
+      </div>
+    </div>
+
+  
+  </header>
+
+  <section id="mision" class="section">
+    <h2 class="section-title">Bitácora de misión</h2>
+    <p class="section-text">
+      Cada estación representa una parte de mi crecimiento académico y profesional dentro de este recorrido visual.
+    </p>
+
+    <div class="grid">
+      <article class="card reveal">
+        <h3>👩‍🚀 Sobre mí</h3>
+        <p>
+          Soy Yashira Rojas, estudiante interesada en el desarrollo web, diseño de interfaces y despliegue de proyectos.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <h3>🎓 Formación académica</h3>
+        <p>
+          Actualmente estoy fortaleciendo conocimientos en programación, frontend, backend, bases de datos y publicación de aplicaciones.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <h3>🧠 Habilidades</h3>
+        <div class="skills">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">Node.js</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">GitHub</span>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <h3>🚀 Objetivo profesional</h3>
+        <p>
+          Mi meta es convertirme en desarrolladora full stack y crear aplicaciones modernas, estructuradas y con identidad visual fuerte.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <h3>⭐ Fortalezas</h3>
+        <ul>
+          <li>Aprendizaje continuo.</li>
+          <li>Creatividad para presentar ideas.</li>
+          <li>Responsabilidad en proyectos académicos.</li>
+          <li>Interés por la innovación y la tecnología.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Sistema orbital de habilidades</h2>
+    <p class="section-text">
+      Mi desarrollo profesional puede verse como un núcleo central rodeado de conocimientos que giran, evolucionan y se conectan entre sí.
+    </p>
+
+    <div class="orbit-zone">
+      <div class="ring">
+        <div class="sat"></div>
+      </div>
+      <div class="ring2">
+        <div class="sat2"></div>
+      </div>
+      <div class="core"></div>
+    </div>
+  </section>
+
+  <section id="contacto" class="section">
+    <h2 class="section-title">Canal de comunicación</h2>
+    <p class="section-text">
+      Información final de contacto dentro de esta experiencia interactiva.
+    </p>
+
+    <div class="contact">
+      <div class="row">
+        <span>Nombre</span>
+        <strong>Yashira Rojas</strong>
+      </div>
+      <div class="row">
+        <span>Correo</span>
+        <strong>Yashira.rojas@tecsup.edu.pe</strong>
+      </div>
+      <div class="row">
+        <span>GitHub</span>
+        <strong>https://github.com/yashira692</strong>
+      </div>
+      <div class="row">
+        <span>Mensaje final</span>
+        <strong>Gracias por visitar mi perfil.</strong>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Perfil interactivo desarrollado con HTML, CSS y JavaScript.
+  </footer>
+
+  <script>
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.18 });
+
+    reveals.forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
